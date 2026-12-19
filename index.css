@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #09090b;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sidebar {
+  width: 270px;
+  background: #111113;
+  border-right: 1px solid #27272a;
+  padding: 25px;
+  flex-shrink: 0;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 8px;
+  border-radius: 9px;
+  color: #a1a1aa;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.nav-link:hover {
+  background: #27272a;
+  color: white;
+}
+
+.nav-link.active {
+  background: #bef264;
+  color: #09090b;
+  font-weight: bold;
+}
+
+.card {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+/*
+  Form styles live in the "base" layer so Tailwind classes
+  (like pl-11 on the Login inputs) can still override them.
+*/
+@layer base {
+  input,
+  select {
+    width: 100%;
+    background: #09090b;
+    color: white;
+    border: 1px solid #3f3f46;
+    padding: 13px;
+    border-radius: 8px;
+    outline: none;
+    color-scheme: dark;
+  }
+
+  input:focus,
+  select:focus {
+    border-color: #bef264;
+  }
+
+  label {
+    display: block;
+    color: #a1a1aa;
+    margin-bottom: 8px;
+  }
+}
+
+.primary-btn {
+  background: #bef264;
+  color: #09090b;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.primary-btn:hover {
+  background: #a3e635;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  color: #a1a1aa;
+  font-size: 14px;
+  padding: 15px;
+}
+
+td {
+  padding: 15px;
+  border-top: 1px solid #27272a;
+}
+
+button {
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #27272a;
+  }
+}

@@ -1,0 +1,7 @@
+flask
+flask-cors
+PyJWT
+python-dotenv
+requests
+APScheduler>=3.10,<4
+tzdata
